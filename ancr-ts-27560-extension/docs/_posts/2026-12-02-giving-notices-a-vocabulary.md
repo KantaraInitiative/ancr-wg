@@ -23,6 +23,8 @@ So the approach is to extend DPV rather than replace it: reuse its terms where t
 
 ## Where the work is
 
+![One record, three documents: the ANCR Extension gives the structure, the ANCR DPV vocabulary the meaning, and the well-known location the address]({{ '/assets/images/ancr-three-documents.png' | relative_url }})
+
 The starting point is the ANCR DPV Model Extension, a draft in the [ANCR WG repository](https://github.com/KantaraInitiative/ancr-wg/tree/main/ancr-dpv), with its machine-readable files under the work group's [provisional namespaces](https://kantarainitiative.github.io/ancr-wg/ns/). It is open for review now, and can be read alongside the Extension and the [well-known location draft](https://github.com/KantaraInitiative/ancr-wg/tree/main/IETF%20-%20Well-Known%20Location), which says where a controller publishes its record. It expresses the Extension's records in DPV terms and anchors them to the modernised Convention 108. The NTC term table, version 1.0, now gives 187 terms, covering the fields of clause 7, the Annex C values, the 7.3.3 notice types and the 7.4 events. It will be published as a Kantara report, alongside the Extension. Where the namespace lives and who maintains it is still open: the options include the Kantara namespace, an IANA registration and the W3C DPV group.
 
 ## How to take part

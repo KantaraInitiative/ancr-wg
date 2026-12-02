@@ -55,6 +55,8 @@ Three documents are open for review, and can be read side by side:
 - The [ANCR DPV Model Extension](https://github.com/KantaraInitiative/ancr-wg/tree/main/ancr-dpv): the vocabulary and legal model, with machine-readable files under the work group's [provisional namespaces](https://kantarainitiative.github.io/ancr-wg/ns/).
 - The [well-known location for transparency](https://github.com/KantaraInitiative/ancr-wg/tree/main/IETF%20-%20Well-Known%20Location), draft v1.1: where a controller publishes its record.
 
+![One record, three documents: the ANCR Extension gives the structure, the ANCR DPV vocabulary the meaning, and the well-known location the address]({{ '/assets/images/ancr-three-documents.png' | relative_url }})
+
 The vocabulary and the well-known location will each be published as a Kantara report alongside the Extension. Comments on all three are welcome now.
 
 ## Take part
