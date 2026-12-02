@@ -10,6 +10,7 @@ title: ANCR Working Group
 **ANCR WG wiki:**
 [Home](https://kantara.atlassian.net/wiki/spaces/WA/overview) ·
 [Minutes](https://kantara.atlassian.net/wiki/spaces/WA/pages/2916518/Minutes) ·
+[Comments](https://kantara.atlassian.net/wiki/spaces/WA/pages/2402549771/Comments+on+ANCR+documents) ·
 [Blog](https://kantara.atlassian.net/wiki/spaces/WA/blog) ·
 [Charter](https://kantara.atlassian.net/wiki/spaces/WA/pages/2916522/Charter) ·
 [Participant Roster](https://kantara.atlassian.net/wiki/spaces/WA/pages/2916498/Participant+Roster) ·
@@ -21,7 +22,8 @@ title: ANCR Working Group
 - The [ANCR Extension to ISO/IEC TS 27560:2023](https://github.com/KantaraInitiative/ancr-wg/tree/main/ancr-ts-27560-extension) is in Kantara public comment until 24 December 2026, 15:00 ET.
 - [ANCR DPV vocabulary 0.7](https://github.com/KantaraInitiative/ancr-wg/tree/main/ancr-dpv/vocabulary), the vocabulary contribution for machine-readable notice and consent: Turtle and JSON-LD files, mappings to the W3C Data Privacy Vocabulary, and worked age assurance examples, under the work group's [provisional namespaces](https://kantarainitiative.github.io/ancr-wg/ns/). Open for review.
 - [IETF well-known location, v1.1](https://github.com/KantaraInitiative/ancr-wg/blob/main/IETF%20-%20Well-Known%20Location/IETF%20Well%20Known%20Transparency%20Location%20v1.1.md) (`/.well-known/transparency`), versioned with the ANCR Extension and TPI so the three move as one work item. Not yet submitted to the IETF. Open for review.
-- Comment on the ANCR WG mailing list, on [GitHub](https://github.com/KantaraInitiative/ancr-wg/issues), or on the calls. Call times and minutes are on the [wiki](https://kantara.atlassian.net/wiki/spaces/WA/pages/2916518/Minutes).
+- Comment on the wiki: [Comments on ANCR documents](https://kantara.atlassian.net/wiki/spaces/WA/pages/2402549771/Comments+on+ANCR+documents). Select the document you are commenting on, then add your comment on its page.
+- You can also comment on the ANCR WG mailing list, on [GitHub](https://github.com/KantaraInitiative/ancr-wg/issues), or on the calls. Call times and minutes are on the [wiki](https://kantara.atlassian.net/wiki/spaces/WA/pages/2916518/Minutes).
 
 The Anchored Notice and Consent Receipt (ANCR) Working Group builds inspectable,
 implementation-ready artefacts for **notice and consent receipt exchange**. Our
