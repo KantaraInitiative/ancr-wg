@@ -7,6 +7,21 @@ title: ANCR Working Group
 
 # ANCR Working Group, Kantara Initiative
 
+**ANCR WG wiki:**
+[Home](https://kantara.atlassian.net/wiki/spaces/WA/overview) ·
+[Minutes](https://kantara.atlassian.net/wiki/spaces/WA/pages/2916518/Minutes) ·
+[Blog](https://kantara.atlassian.net/wiki/spaces/WA/blog) ·
+[Charter](https://kantara.atlassian.net/wiki/spaces/WA/pages/2916522/Charter) ·
+[Participant Roster](https://kantara.atlassian.net/wiki/spaces/WA/pages/2916498/Participant+Roster) ·
+[Resources](https://kantara.atlassian.net/wiki/spaces/WA/pages/2916371/Resources+Downloads+Links+etc.) ·
+[WG IP License](https://kantara.atlassian.net/wiki/spaces/WA/pages/215285761/WG+IP+License)
+
+## Open for comment
+
+- The [ANCR Extension to ISO/IEC TS 27560:2023](https://github.com/KantaraInitiative/ancr-wg/tree/main/ancr-ts-27560-extension) is in Kantara public comment until 24 December 2026, 15:00 ET.
+- The [ANCR DPV vocabulary](https://github.com/KantaraInitiative/ancr-wg/tree/main/ancr-dpv) and the [well-known location draft](https://github.com/KantaraInitiative/ancr-wg/tree/main/IETF%20-%20Well-Known%20Location) (`/.well-known/transparency`) are open for review.
+- Comment on the ANCR WG mailing list, on [GitHub](https://github.com/KantaraInitiative/ancr-wg/issues), or on the calls. Call times and minutes are on the [wiki](https://kantara.atlassian.net/wiki/spaces/WA/pages/2916518/Minutes).
+
 The Anchored Notice and Consent Receipt (ANCR) Working Group builds inspectable,
 implementation-ready artefacts for **notice and consent receipt exchange**. Our
 flagship artefact is the **Consent Receipt**, and its evolution into the ISO/IEC
@@ -38,9 +53,9 @@ evidence.
    issued but traceable.
 5. **Notice Receipt Extension**, extends ISO/IEC TS 27560:2023 into
    a receipt-exchange profile for anchored, inspectable notice evidence. Published as
-   Release 1 and under Working Group review.
+   Release 1 and in Kantara public comment.
 
-## Release 1, now open for Working Group review
+## Release 1
 
 The ANCR Extension for ISO/IEC TS 27560:2023 is published as **Release 1**, the v1.0
 Release Candidate, released 7 September 2026 and put to the Working Group for
@@ -48,7 +63,6 @@ candidate review and approval.
 
 - Release 1, with a line numbered review copy and the changelog:
   [ancr-ext-release-1](https://github.com/KantaraInitiative/ancr-wg/releases/tag/ancr-ext-release-1)
-- Review and comments: [pull request #34](https://github.com/KantaraInitiative/ancr-wg/pull/34)
 
 Release 1 is 1,036 lines: clauses 1 to 8, twenty seven terms, twelve mandatory
 requirements, conformance criteria C1 to C8, and Annexes A to F. Annex A maps field by
@@ -88,7 +102,7 @@ ISO/IEC JTC 1/SC 27/WG 5, under the preliminary work item registered by SC 27 Re
   [TPI](https://github.com/KantaraInitiative/ancr-wg/tree/main/TPI)
 - **DPV (Transparency Code of Practice legal model)**, evidence-first DPV-style extension
   material:
-  [ancr-dpv](https://github.com/KantaraInitiative/ancr-wg/tree/main/ancr-ts-27560-extension/ancr-dpv)
+  [ancr-dpv](https://github.com/KantaraInitiative/ancr-wg/tree/main/ancr-dpv)
 
 ## Participate
 
