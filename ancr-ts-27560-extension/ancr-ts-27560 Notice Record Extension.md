@@ -24,17 +24,17 @@ IPR note. This ANCR record specification is required to be open. It is published
 
 A receipt is the ordinary evidence of an exchange: it records who was involved, what took place, and the time and place, and each party keeps a copy that can be referenced after the fact. In digital identification, the individual is identified through identifiers presented, collected, linked, and inferred, while the controllers and processors doing the identifying are not identified to the individual in any record the individual holds. The individual has no durable evidence of who was accountable, what notice applied, or what was disclosed at the time. A notice receipt records the identification of the controller and the notice it published, so that the claims carried over an individual's identifiers can be verified without creating any new identifier about the individual.
 
-A notice receipt is generated wherever notice occurs: at a physical sign, an access point, a device, or an online notification or statement. An offline notice, such as a physical sign, is linked to the Controller Identity Record and to the online notice that states its terms, and the receipt binds to that online notice version, see 7.2.6. The disclosure event exists whether or not the individual interacts with the notice, and evidence of the event can be generated either way. The receipt can be issued by the controller in the course of presenting the notice, or generated independently by the individual: working from the notice itself, the individual accesses, or creates, the Controller Identity Record and produces proof of notice disclosure anchored to it. By default the receipt identifies the controller. It requires no identification of the person who generates it, and it is portable, exchangeable between devices and across borders.
+A notice receipt is generated wherever notice occurs: at a physical sign, an access point, a device, or an online notification or statement. An offline notice, such as a physical sign, is linked to the Controller Identification Record and to the online notice that states its terms, and the receipt binds to that online notice version, see 7.2.6. The disclosure event exists whether or not the individual interacts with the notice, and evidence of the event can be generated either way. The receipt can be issued by the controller in the course of presenting the notice, or generated independently by the individual: working from the notice itself, the individual accesses, or creates, the Controller Identification Record and produces proof of notice disclosure anchored to it. By default the receipt identifies the controller. It requires no identification of the person who generates it, and it is portable, exchangeable between devices and across borders.
 
 This profile is specified for co-regulated identification, 3.10. Co-regulation means one public policy with two rule sets operating on the same identifier at the same time: the controller's own rules, expressed in service terms, technical design, and internal policy; and the public rules, expressed in treaty, law, and standards. Under self regulation alone the identifier is privately defined, and state regulation alone produces no artefacts that can be inspected at the time of interaction. This profile supplies the record structure through which the public rule set can be read by machine and inspected.
 
 NOTE: Once both rule sets are expressed as records, they can be made operational for personal data control through consent based authorization. The authorization is carried by an Authorization State Object, 3.25, which is bilateral, so the individual can inspect and exercise the authorization state under both the controller's rules and the public rules. The individual's own record of that control is structured by profile B2, see Annex B.2.
 
-Identity is self expression and self identification, managed by the individual. The identity of a controller is public, and this profile records it in the Controller Identity Record. Identification is the technical and organizational process a controller uses to discover, link, or assert claims about a person. The two are governed differently: consent is a human expression managed by humans, while permissions are managed by organizations and systems. Where the two are conflated, an interface permission is presented as consent. This profile keeps them separate by requiring controller identification, and the notice bound to it, before any demand for personal identification.
+Identity is self expression and self identification, managed by the individual. The identification of a controller is public, and this profile records it in the Controller Identification Record. Identification is the technical and organizational process a controller uses to discover, link, or assert claims about a person. The two are governed differently: consent is a human expression managed by humans, while permissions are managed by organizations and systems. Where the two are conflated, an interface permission is presented as consent. This profile keeps them separate by requiring controller identification, and the notice bound to it, before any demand for personal identification.
 
 A notice receipt makes notice already given detectable. It carries the immutable reference to the notice version it was issued against, and that reference resolves to the version object holding the integrity hash and the publication time. A controller presenting notice can establish whether a receipt is already held for the version in effect, and an individual can establish the same thing without asking the controller. Where a receipt is held for the version in effect, a repeated prompt indicates that the notice has changed.
 
-Physical signs, privacy policy pages, and published codes of conduct state what a controller undertakes. They do not carry the version in effect at a particular disclosure, or an artefact joining the two. The Notice Record states the applicable public rule set, and the Controller Identity Record carries that reference in resolvable form, so an undertaking published under a code and a disclosure made under it are joined by an identifier. A code extends the record by context and by jurisdiction without the record structure changing.
+Physical signs, privacy policy pages, and published codes of conduct state what a controller undertakes. They do not carry the version in effect at a particular disclosure, or an artefact joining the two. The Notice Record states the applicable public rule set, and the Controller Identification Record carries that reference in resolvable form, so an undertaking published under a code and a disclosure made under it are joined by an identifier. A code extends the record by context and by jurisdiction without the record structure changing.
 
 Transfer mechanisms bind an exporter and an importer to terms. An individual relying on those terms can obtain a copy of the promise, but not a record of the event: what was disclosed, when, and under which version of the notice. Binding each receipt to an immutable notice version reference, and recording issuance and material change in the Notice Event Log, means the version in effect at a stated time can be established from the record by either party independently.
 
@@ -56,13 +56,13 @@ Applicable code of conduct, code of practice, privacy policy, or law (jurisdicti
 
 This profile extends ISO/IEC TS 27560:2023, the technical specification that adopted the Minimum Viable Consent Receipt specification titled Consent Receipt v1.1. This profile specifies a machine readable online Notice and Consent Record and a corresponding Notice Receipt that together provide durable evidence of notice disclosure.
 
-This profile specifies the record structure through which identification is co-regulated. Controller identification shall precede any demand for personal identification, and the artefacts specified in clause 7 shall be inspectable independently of any personal identifier. Where an implementation demands personal identification before a resolvable Controller Identity Record (CIR) and its bound online notice version are available, that implementation does not conform to this profile.
+This profile specifies the record structure through which identification is co-regulated. Controller identification shall precede any demand for personal identification, and the artefacts specified in clause 7 shall be inspectable independently of any personal identifier. Where an implementation demands personal identification before a resolvable Controller Identification Record (CIR) and its bound online notice version are available, that implementation does not conform to this profile.
 
 The profile supports layered and sequenced notices, notifications, and disclosures. Its requirements are lawful basis agnostic. Where the lawful basis is consent, the corresponding authorization can be represented as a specialization of the TS 27560:2023 consent receipt.
 
 The base extension defines a minimum interoperable set of notice artefacts for operational online notice transparency and contextual integrity:
 
-- Controller Identity Record (CIR)
+- Controller Identification Record (CIR)
 - Notice Record
 - Notice Receipt, including the Anchored Notice Receipt classification
 - Notice Event Log
@@ -118,13 +118,13 @@ NOTE 2: This document does not use "must" to express a requirement. Where "must"
 
 Terms and definitions given in ISO/IEC TS 27560:2023 and ISO/IEC 29100 apply, together with the following.
 
-### 3.1 Controller Identity Record
+### 3.1 Controller Identification Record
 
 Publicly accessible controller accountability record, used as the anchor for notice and receipt generation.
 
-Note 1 to entry: The record states the identity of the controller, comprising its name, address, jurisdiction, public identifier and access points. It corresponds to the party identification section of ISO/IEC TS 27560:2023, 6.3.6, see Annex A.
+Note 1 to entry: The record identifies the controller by its name, address, jurisdiction, public identifier and access points. It corresponds to the party identification section of ISO/IEC TS 27560:2023, 6.3.6, see Annex A.
 
-Note 2 to entry: The identity recorded is that of the controller. It is not identity in the sense of 3.12, and it is not a record of identification in the sense of 3.11.
+Note 2 to entry: The record is the controller's identification of itself, published before any identification of an individual. It is not a record of identification of an individual in the sense of 3.11, and it is not identity in the sense of 3.12.
 
 ### 3.2 Notice Record
 
@@ -184,13 +184,13 @@ Technical and organizational process by which a controller recognises, links, or
 
 ### 3.12 identity
 
-Self expression and self identification managed by the individual, including the individual's own choice of which identifiers to bind to a given Controller Identity Record.
+Self expression and self identification managed by the individual, including the individual's own choice of which identifiers to bind to a given Controller Identification Record.
 
-Note 1 to entry: This entry defines the identity of the individual. The identity of the controller is recorded in the Controller Identity Record, 3.1.
+Note 1 to entry: This entry defines the identity of the individual. The identification of the controller is recorded in the Controller Identification Record, 3.1.
 
 ### 3.13 minimum notice disclosure
 
-Smallest set of disclosures that is present, resolvable, and inspectable before identification or processing begins, comprising the Controller Identity Record, the notice version in effect, the asserted lawful basis, the scope of disclosure, and the privacy access point.
+Smallest set of disclosures that is present, resolvable, and inspectable before identification or processing begins, comprising the Controller Identification Record, the notice version in effect, the asserted lawful basis, the scope of disclosure, and the privacy access point.
 
 Note 1 to entry: The requirement to make this set available is stated in 7.2.3 and tested by criterion C2 in 5.1.
 
@@ -200,7 +200,7 @@ Property whereby notice disclosure and the resulting evidence artefacts are gene
 
 Note 1 to entry: Anonymity by default applies to the notice artefacts, 3.32. It does not restrict identification required by the lawful basis for the processing itself.
 
-Note 2 to entry: Retrieval of a Controller Identity Record is not an identification event, see 7.1.
+Note 2 to entry: Retrieval of a Controller Identification Record is not an identification event, see 7.1.
 
 Note 3 to entry: Annex H gives a field level profile, drawn from the Blinding Identity Taxonomy, against which the absence of identifying data in the evidence artefacts can be inspected.
 
@@ -292,7 +292,7 @@ Note 1 to entry: A full receipt repeats content that a reference receipt carries
 
 ### 3.27 reference receipt
 
-Notice Receipt that carries the fields of 7.3.2 marked mandatory, together with resolvable references to the Controller Identity Record and to the applicable Notice Version Object, and the applicable Annex C rights and obligations row reference.
+Notice Receipt that carries the fields of 7.3.2 marked mandatory, together with resolvable references to the Controller Identification Record and to the applicable Notice Version Object, and the applicable Annex C rights and obligations row reference.
 
 Note 1 to entry: The referenced content is not repeated in the receipt. Where resolution is not available to the relying party, notice_version_reference carries notice_version_id and notice_hash directly, see 7.2.4.
 
@@ -300,7 +300,7 @@ Note 1 to entry: The referenced content is not repeated in the receipt. Where re
 
 Credential or signed assertion, derived from an authorization receipt that links to an Anchored Notice Receipt, that carries the binding identifiers of that Anchored Notice Receipt and is used by a relying party to enforce the authorization in a protocol without resharing the content of the receipt.
 
-Note 1 to entry: The binding identifiers are controller_identity_record_id, notice_version_reference and receipt_id, see Annex D.3.
+Note 1 to entry: The binding identifiers are controller_identification_record_id, notice_version_reference and receipt_id, see Annex D.3.
 
 Note 2 to entry: A micro credential is not a digital identification credential in the sense of 3.15. It asserts an authorization state, not a claim about the individual, and it is not required of the individual to reach the minimum notice disclosure.
 
@@ -310,7 +310,7 @@ Note 3 to entry: A micro credential is invalidated or superseded when the notice
 
 Notice presented outside an online environment, including a physical sign or printed material.
 
-Note 1 to entry: An offline notice is linked to the Controller Identity Record and to an online notice, 3.17, that states its terms, so that a Notice Receipt can be generated and verified for it, see 7.2.6.
+Note 1 to entry: An offline notice is linked to the Controller Identification Record and to an online notice, 3.17, that states its terms, so that a Notice Receipt can be generated and verified for it, see 7.2.6.
 
 ### 3.30 consent event record
 
@@ -338,17 +338,17 @@ Note 5 to entry: The construction in use, not the presence of a receipt, determi
 
 ### 3.32 notice artefact
 
-Any of the records specified in clause 7, namely the Controller Identity Record, the Notice Record, the Notice Version Object, the Notice Receipt, a Notice Event Log entry and the Authorization State Object.
+Any of the records specified in clause 7, namely the Controller Identification Record, the Notice Record, the Notice Version Object, the Notice Receipt, a Notice Event Log entry and the Authorization State Object.
 
 ### 3.33 resolution path
 
-means by which a Controller Identity Record is made resolvable to a party inspecting it, whether served by the controller directly or through a registry operator
+means by which a Controller Identification Record is made resolvable to a party inspecting it, whether served by the controller directly or through a registry operator
 
 ### 3.34 registry operator
 
-party that operates a registry, directory or equivalent service through which Controller Identity Records, Notice Records or receipts relating to other parties are resolved
+party that operates a registry, directory or equivalent service through which Controller Identification Records, Notice Records or receipts relating to other parties are resolved
 
-Note 1 to entry: A registry operator is a PII controller for PII it processes for its own purposes in operating the service, and can act as a PII processor where it serves records on the instruction of the controller to which they relate. In either capacity it holds a Controller Identity Record, 3.1. This document specifies no separate artefact for it.
+Note 1 to entry: A registry operator is a PII controller for PII it processes for its own purposes in operating the service, and can act as a PII processor where it serves records on the instruction of the controller to which they relate. In either capacity it holds a Controller Identification Record, 3.1. This document specifies no separate artefact for it.
 
 Note 2 to entry: Issuing a listing, being accountable for the service, and running the serving infrastructure can be held by one party or by several. Where they are held by several, each is identified under B.5.1.
 
@@ -362,7 +362,7 @@ party, other than the controller, that witnesses the publication of a notice ver
 
 Note 1 to entry: The proof issued is the notary proof verified in 7.2.4, step 4.
 
-Note 2 to entry: An online notice notary is a PII controller for PII it processes for its own purposes in operating the service, and holds a Controller Identity Record, 3.1.
+Note 2 to entry: An online notice notary is a PII controller for PII it processes for its own purposes in operating the service, and holds a Controller Identification Record, 3.1.
 
 ## 4 Abbreviated terms
 
@@ -370,7 +370,7 @@ Note 2 to entry: An online notice notary is a PII controller for PII it processe
 | --- | --- |
 | ANCR | Anchored Notice and Consent Receipt |
 | ASO | Authorization State Object |
-| CIR | Controller Identity Record |
+| CIR | Controller Identification Record |
 | NVO | Notice Version Object |
 | PII | Personally identifiable information |
 | RoPA | Record of processing activities |
@@ -386,7 +386,7 @@ An implementation conforms to the base extension if it satisfies every mandatory
 
 Relationship to conformance with ISO/IEC TS 27560:2023. This document is an extension of ISO/IEC TS 27560:2023 and is not a stand alone specification. An implementation that conforms to this document conforms to ISO/IEC TS 27560:2023 for the record content it carries, subject to the single declared deviation in A.0, which relaxes the requirement for pii_principal_id. A controller that requires conformance to ISO/IEC TS 27560:2023 without that deviation shall populate a principal identifier in the controller held record as described in A.0, while keeping the individual side Anchored Notice Receipt free of it.
 
-Conformance to ISO/IEC TS 27560:2023 alone does not constitute conformance to this document, because clause 7 specifies artefacts that the technical specification does not: the Controller Identity Record, the Notice Version Object, the Authorization State Object, and the Notice Event Log.
+Conformance to ISO/IEC TS 27560:2023 alone does not constitute conformance to this document, because clause 7 specifies artefacts that the technical specification does not: the Controller Identification Record, the Notice Version Object, the Authorization State Object, and the Notice Event Log.
 
 Assessment of the criteria in 5.1 is by inspection of the artefact each criterion names. C5 and C8 are additionally testable by the normative procedures in 7.2.4 and 7.2.5. Annex E provides the assessment profile for deployed implementations.
 
@@ -394,7 +394,7 @@ Assessment of the criteria in 5.1 is by inspection of the artefact each criterio
 
 An implementation claiming conformance to co-regulated identification shall satisfy all of the following.
 
-- C1 Sequence. A resolvable Controller Identity Record is available before any demand for personal identification.
+- C1 Sequence. A resolvable Controller Identification Record is available before any demand for personal identification.
 - C2 Minimum notice disclosure. The elements described in 3.13 are resolvable at the time of the disclosure event.
 - C3 Anonymity by default. The Anchored Notice Receipt is generable and verifiable without an account_id or a pii_principal_id.
 - C4 Public rule reference. The Notice Record states the applicable public rule set by reference to the code of conduct, code of practice, or legal instrument relied upon.
@@ -424,7 +424,7 @@ NOTE: Where this profile is read alongside work items that use one factor notice
 
 ### 6.2 The notice artefact set
 
-1. Controller Identity Record, the accountability anchor
+1. Controller Identification Record, the accountability anchor
 2. Notice Record, the versioned notice content
 3. Notice Receipt, including the Anchored Notice Receipt classification, the disclosure evidence
 4. Notice Event Log, the lifecycle evidence
@@ -447,7 +447,7 @@ Historic notice versions shall be retained for as long as any processing or reco
 
 ## 7 Notice record specifications
 
-### 7.1 Controller Identity Record
+### 7.1 Controller Identification Record
 
 The CIR is the accountability anchor for co-regulated identification. The CIR shall be resolvable before any demand for personal identification, shall be retrievable without authentication, and shall not require the individual to identify in order to retrieve it. Retrieval of a CIR shall not be recorded as an identification event.
 
@@ -455,7 +455,7 @@ The CIR is the accountability anchor for co-regulated identification. The CIR sh
 
 A CIR shall include at minimum:
 
-- controller_identity_record_id
+- controller_identification_record_id
 - controller_public_id_uri
 - controller_name
 - jurisdiction
@@ -471,15 +471,15 @@ A CIR may include:
 
 - derogation_reference, for lawful withholding
 
-The field name controller_identification_record_id is deprecated. Implementations shall emit controller_identity_record_id, and should accept controller_identification_record_id on input for one revision cycle.
+The field name controller_identity_record_id is deprecated. Implementations shall emit controller_identification_record_id, and should accept controller_identity_record_id on input for one revision cycle.
 
-NOTE: The record states the identity of the controller. Identification in the sense of 3.11 is carried out by a controller on an individual, and identity in the sense of 3.12 belongs to the individual; neither is what this record describes.
+NOTE: The record is the controller's identification of itself, made public before the controller carries out any identification of an individual in the sense of 3.11. Identity in the sense of 3.12 belongs to the individual and is not what this record describes.
 
 #### 7.1.2 CIR field specification table (normative)
 
 | Field | Description | Required | Value type | Constraints | Exposure | TS 27560:2023 anchor |
 | --- | --- | --- | --- | --- | --- | --- |
-| controller_identity_record_id | Stable identifier for the CIR | Yes | URI or string identifier | The value shall be stable and suitable for reference by receipts and event log entries | Public | 6.3.6.2 party_id, controller party |
+| controller_identification_record_id | Stable identifier for the CIR | Yes | URI or string identifier | The value shall be stable and suitable for reference by receipts and event log entries | Public | 6.3.6.2 party_id, controller party |
 | controller_public_id_uri | Public resolvable controller identifier | Yes | URI | The value shall be resolvable or dereferenceable by intended relying parties | Public | 6.3.6.5 party_url, closest anchor |
 | controller_name | Controller legal name | Yes | String | The value shall represent the accountable controller entity | Public | 6.3.6.7 party_name |
 | jurisdiction | Applicable jurisdiction indicator or pointer | Yes | Code or string | The value shall be present, and may point to a code of conduct reference | Public | 6.3.4.17 jurisdiction, PII processing |
@@ -584,7 +584,7 @@ An NVO shall include:
 An NVO should include:
 
 - hash_algorithm, where an algorithm other than SHA-256 is used
-- controller_identity_record_id, the controller accountable for the version
+- controller_identification_record_id, the controller accountable for the version
 - supersedes, the notice_version_id of the version replaced
 
 notice_version_reference shall resolve to the applicable NVO. Where resolution is not available to the relying party, notice_version_reference shall carry notice_version_id and notice_hash directly.
@@ -609,7 +609,7 @@ Where authorization state is relied upon for a processing context, that state sh
 An ASO shall include:
 
 - authorization_state_id, the identifier of this state instance
-- controller_identity_record_id, the accountable controller
+- controller_identification_record_id, the accountable controller
 - notice_id and notice_version_reference, the notice version the state was formed against
 - purpose_state, an array in which each entry states the purpose reference, the lawful_basis relied upon for that purpose, the state value, and the state_time
 - record_validity, the validity state of the record
@@ -649,9 +649,9 @@ NOTE: The ASO is the authorization side counterpart of the Notice Version Object
 
 #### 7.2.6 Offline notice linkage
 
-An offline notice, 3.29, shall carry a resolvable reference, for example a printed URL or a machine readable code, that resolves to the Controller Identity Record of the accountable controller and to the Notice Version Object of the online notice that states its terms.
+An offline notice, 3.29, shall carry a resolvable reference, for example a printed URL or a machine readable code, that resolves to the Controller Identification Record of the accountable controller and to the Notice Version Object of the online notice that states its terms.
 
-A Notice Receipt generated from an offline notice shall carry the controller_identity_record_id and the notice_version_reference of that online notice, and shall be verifiable by the procedure in 7.2.4.
+A Notice Receipt generated from an offline notice shall carry the controller_identification_record_id and the notice_version_reference of that online notice, and shall be verifiable by the procedure in 7.2.4.
 
 Where the offline notice presents part of the terms, as a layered notice, the terms it presents shall not conflict with the referenced notice version.
 
@@ -665,10 +665,10 @@ Each version of a Notice Record shall carry the fields marked Yes. Fields of the
 | --- | --- | --- | --- | --- | --- | --- |
 | notice_id | Stable notice family identifier | Yes | URI or string identifier | The value shall remain stable across notice versions | Public | 6.3.4.2 privacy_notice, closest anchor |
 | notice_version_reference | Immutable reference to this notice version | Yes | URI or hash reference | The value shall resolve to the Notice Version Object for this version, see 7.2.4 | Public | 6.3.4.2 privacy_notice |
-| controller_identity_record_id | Reference to the CIR of the accountable controller | Yes | URI or string identifier | The value shall reference a resolvable CIR; joint controllers are represented by multiple references | Public | 6.3.4.9 pii_controllers |
+| controller_identification_record_id | Reference to the CIR of the accountable controller | Yes | URI or string identifier | The value shall reference a resolvable CIR; joint controllers are represented by multiple references | Public | 6.3.4.9 pii_controllers |
 | public_rule_reference | Reference to the applicable code of conduct, code of practice, or legal instrument | Yes | URI or structured reference | The value shall identify the public rule set relied upon, see criterion C4 in 5.1; where a code is referenced, it should be versioned | Public | 6.3.4.21 codes_of_conduct, closest anchor |
 | lawful_basis | Asserted lawful basis for the processing context covered by the notice version | Yes | Controlled vocabulary, one or more values | Each value shall use the vocabulary in Annex C; where more than one basis applies, each shall be stated and referenced to its Annex C row, see 7.2.2 | Public | 6.3.4.7 lawful_basis |
-| purpose | Recorded purposes for the processing context | Yes | Array of text or structured references | Each entry shall be bound to the legal authority relied upon and to controller_identity_record_id, see 7.5 | Public | 6.3.4.4 purposes, 6.3.4.5 purpose |
+| purpose | Recorded purposes for the processing context | Yes | Array of text or structured references | Each entry shall be bound to the legal authority relied upon and to controller_identification_record_id, see 7.5 | Public | 6.3.4.4 purposes, 6.3.4.5 purpose |
 | technology_in_use | Technology classes in use and their processing capabilities | Yes | Text or structured reference | Inline or by reference, see 7.2.1; a change shall be treated as a material change | Public | 6.3.4.11 processing_method, closest anchor |
 | controls_available_primary | Practical rights controls available to the individual | Yes | Text or structured reference | Inline or by reference, see 7.2.1; a change to availability, scope, or effect shall be treated as a material change | Public | 6.3.4.19 withdrawal_method, 6.3.4.20 privacy_rights, closest anchors |
 | associated_or_derivative_controls | Controls associated with or derived from the primary controls | Conditional | Text or structured reference | Present where applicable, see 7.2.1 | Public | Extension field |
@@ -699,7 +699,7 @@ NOTE: The absence of a pii_principal_id does not by itself show that a receipt d
 
 #### 7.3.2 Notice Receipt field specification table (normative)
 
-At minimum, an Anchored Notice Receipt shall include schema_version, receipt_id, notice_id, notice_version_reference, controller_identity_record_id or a resolvable pointer to the CIR, presented_at, lawful_basis, purpose, and notice_type.
+At minimum, an Anchored Notice Receipt shall include schema_version, receipt_id, notice_id, notice_version_reference, controller_identification_record_id or a resolvable pointer to the CIR, presented_at, lawful_basis, purpose, and notice_type.
 
 Exposure values used in this document.
 
@@ -718,10 +718,10 @@ Exposure values used in this document.
 | notice_version_reference | Immutable reference to the disclosed notice version | Yes | URI or hash reference | The value shall reference the exact notice version in effect at the time of disclosure, and shall resolve to the applicable Notice Version Object, see 7.2.4 | Public |
 | notice_version_hash | Integrity hash of the notice version disclosed | No | Hash string | The value should be present where the receipt is verified without resolving the Notice Version Object; where present, it shall equal notice_hash in the applicable NVO, see 7.2.4 | Public |
 | transparency_disclosure_reference | Stable pointer to the technology and controls disclosure set of the Notice Record | No | URI | Where the disclosure set is not embedded inline in the Notice Record, this field should be present so that relying parties can retrieve the 7.2.1 elements bound to notice_version_reference | Public |
-| controller_identity_record_id | Reference to the CIR | Yes | URI or string identifier | The value shall reference a resolvable CIR | Public |
+| controller_identification_record_id | Reference to the CIR | Yes | URI or string identifier | The value shall reference a resolvable CIR | Public |
 | presented_at | Time of disclosure or presentation | Yes | Date and time | The value shall be recorded using the date and time format specified in the ISO 8601 series, in the UTC time zone | Bilateral |
 | lawful_basis | Asserted lawful basis for the processing context covered by the notice version | Yes | Controlled vocabulary | The value shall use the vocabulary in Annex C, and shall be present in the receipt header | Public |
-| purpose | Recorded purpose relied upon for the processing context | Yes | Text or structured reference | The value shall be bound to notice_version_reference and controller_identity_record_id, and may be carried by reference to the Notice Record for the applicable version, see 7.5 | Public |
+| purpose | Recorded purpose relied upon for the processing context | Yes | Text or structured reference | The value shall be bound to notice_version_reference and controller_identification_record_id, and may be carried by reference to the Notice Record for the applicable version, see 7.5 | Public |
 | two_factor_notice | Indicates that the disclosure event was a two factor online notice producing a bilateral receipt | No | Boolean | Where true in an online digital identification context and no other basis is asserted, the disclosure event is by default interpreted as online consent under 7.2.2; outside that context the field records presentation and acknowledgement only | Bilateral |
 | notice_type | Notice classification | Yes | Controlled vocabulary | The value shall use the vocabulary in 7.3.3 | Public |
 | recipient_jurisdictions | Destination jurisdictions for cross border transfer or disclosure | Conditional | Array of country codes | Where cross border transfer or disclosure applies, this field shall be present; values should use ISO 3166-1 alpha-2 | Public |
@@ -777,7 +777,7 @@ Where an Authorization State Object is maintained under 7.2.5, the Notice Event 
 
 The Notice Event Log should additionally support:
 
-- cir_updated, for a change to the Controller Identity Record relied upon by a notice version
+- cir_updated, for a change to the Controller Identification Record relied upon by a notice version
 - disclosure_set_updated, for a change to the disclosure set in 7.2.1
 
 Where an implementation claims profile B5, the Notice Event Log shall additionally support:
@@ -805,7 +805,7 @@ Implementations shall support at minimum the following event types. Additional e
 | --- | --- | --- | --- |
 | notice_issued | Issuance or publication of a new notice version | The entry shall include notice_version_reference, and should include notice_id | Supports discovery of current and historic notice versions |
 | notice_material_change | Any material change, including purposes, lawful basis, recipients or jurisdictions, retention, and rights mechanisms | The entry shall include the prior and the new notice_version_reference, or an implementation defined diff pointer | Enforces version binding and ongoing reference discipline |
-| operator_correction | Alteration of a record by a registry operator | The entry shall include operator_identity_record_id, controller_identity_record_id and the notice_version_reference in effect | Records a change the controller did not make |
+| operator_correction | Alteration of a record by a registry operator | The entry shall include operator_identification_record_id, controller_identification_record_id and the notice_version_reference in effect | Records a change the controller did not make |
 | operator_suspension | Suspension of a record by a registry operator | As for operator_correction, and should include the reason and its expiry, where known | The record remains resolvable with its suspended state |
 | operator_withdrawal | Withdrawal of a record by a registry operator | As for operator_correction | The record's history remains retrievable |
 | record_re_registration | A new registration made in place of an amended record | The entry shall include the identifier of the record replaced and of the new record | Allows an assurance model that prohibits amendment of a verified record to be followed |
@@ -829,7 +829,7 @@ A processing event record shall include at minimum:
 - event_time
 - processing_event_type
 - notice_version_reference, the notice version relied upon for the processing
-- controller_identity_record_id, the accountable controller
+- controller_identification_record_id, the accountable controller
 - purpose, the recorded purpose relied upon, see 7.5
 - lawful_basis, the lawful basis relied upon for the processing, using the Annex C vocabulary
 
@@ -840,7 +840,7 @@ NOTE: Separating processing events from notice lifecycle events allows an implem
 Purpose shall be recorded, and shall be specified before identification or transfer. Each recorded purpose shall be bound to:
 
 - the legal authority relied upon;
-- the controller_identity_record_id of the accountable controller; and
+- the controller_identification_record_id of the accountable controller; and
 - the notice_version_reference in effect at the time the purpose is disclosed.
 
 NOTE 1: Transparency evidence that cannot be inspected after the fact cannot support accountability or enforcement. The conformance consequence of an unrecorded or unbound purpose is stated in clause 8, item 9.
@@ -899,7 +899,7 @@ This profile carries forward TS style schema governance and identifiers through 
 | Notice Version Object | privacy_notice, reference | Structured version object carrying notice location, version identifier, integrity hash, and publication time; the TS carries a notice reference but no integrity or publication metadata |
 | notice_version_hash | None | Optional integrity hash of the disclosed notice version, equal to notice_hash in the applicable Notice Version Object |
 | Authorization State Object | 6.3.7.6 event_state, closest anchor | Structured object carrying per purpose authorization state and record validity, with append only state changes and a reconstruction procedure; the TS represents lifecycle state through event elements but specifies no state object that can be evaluated at a past time |
-| controller_identity_record_id | party_id | Specializes controller party identification as a resolvable CIR identifier |
+| controller_identification_record_id | party_id | Specializes controller party identification as a resolvable CIR identifier |
 | presented_at | event_time | Time of disclosure or presentation, aligned to TS event_time semantics |
 | transparency_disclosure_reference | None | Pointer to the technology and controls disclosure set in 7.2.1 |
 | notice_type | None | Classification vocabulary: statement, notification, risk_disclosure, policy, signal |
@@ -918,7 +918,7 @@ This profile carries forward TS style schema governance and identifiers through 
 | receipt_id | 6.4.5.3 | receipt_id | Same | Unique receipt instance identifier |
 | pii_principal_id | 6.3.3.4 | account_id | Deviation, see A.0 | Optional in this profile; where present it should be data minimizing and unlinkable |
 | event_time | 6.3.7.2 | presented_at | Map | Captures the time of disclosure or presentation |
-| party_id, controller | 6.3.6.2 | controller_identity_record_id | Map and specialize | Controller party identifier specialized as a CIR reference |
+| party_id, controller | 6.3.6.2 | controller_identification_record_id | Map and specialize | Controller party identifier specialized as a CIR reference |
 | party_name, controller | 6.3.6.7 | controller_name, CIR | Map | Carried in the CIR rather than repeated per receipt where a reference receipt is used |
 | party_contact, controller | 6.3.6.9 | privacy_access_point, CIR | Map | Rights and contact modalities carried as structured entries |
 | privacy_notice | 6.3.4.2 | notice_version_reference | Map and extend | Immutable reference, URL or content hash; a notice URL may also be carried in the Notice Record |
@@ -927,7 +927,7 @@ This profile carries forward TS style schema governance and identifiers through 
 | purpose | 6.3.4.5 | Notice Record disclosure set | Map | Purpose labels and identifiers disclosed for the applicable notice version |
 | lawful_basis | 6.3.4.7 | lawful_basis | Map and generalize | TS lawful_basis is consent scoped; this profile generalizes it across lawful bases, see Annex C |
 | pii_information | 6.3.4.8 | Optional Profile B1 | Map | Attribute and category inventories are processing record scope; a reference receipt may omit them |
-| pii_controllers | 6.3.4.9 | controller_identity_record_id | Map and specialize | Joint controllers may be represented as multiple CIR references |
+| pii_controllers | 6.3.4.9 | controller_identification_record_id | Map and specialize | Joint controllers may be represented as multiple CIR references |
 | collection_method | 6.3.4.10 | Optional Profile B1 | Map | Processing record scope; may be referenced from notice versions where required |
 | processing_method | 6.3.4.11 | technology_in_use | Map and refactor | Where processing methods imply technology mediated capabilities, for example profiling or automated decision, disclose them with the corresponding controls |
 | storage_locations | 6.3.4.12 | Optional Profile B1 | Map | Processing record scope |
@@ -954,7 +954,7 @@ This profile carries forward TS style schema governance and identifiers through 
 | party_role | 6.3.6.8 | CIR scoping | Constrain | The CIR represents the controller role; other roles may be represented in B1 |
 | party_type | 6.3.6.10 | Optional CIR extension | Map | Useful for accountability classification |
 | validity_duration | 6.3.7.3 | Optional, basis dependent | Map | Where used, should be bound to the applicable lawful basis and scope |
-| entity_id | 6.3.7.4 | controller_identity_record_id | Map and constrain | For controller issued notice events, the acting entity is the CIR reference |
+| entity_id | 6.3.7.4 | controller_identification_record_id | Map and constrain | For controller issued notice events, the acting entity is the CIR reference |
 | event_type | 6.3.7.5 | notice_type, Notice Event Log event_type | Map and extend | notice_type classifies the notice context; the event log carries lifecycle event types |
 | event_state | 6.3.7.6 | Notice Event Log event_type | Map | Lifecycle transitions represented as log entries such as notice_issued and notice_material_change |
 
@@ -962,7 +962,7 @@ This profile carries forward TS style schema governance and identifiers through 
 
 | Base extension artefact | Primary purpose | TS 27560:2023 anchor | Notes and deltas |
 | --- | --- | --- | --- |
-| Controller Identity Record | Controller accountability anchor, controller identification first | Party identification, controller role | Profiled subset of party fields plus required pointers for rights access, event log, and publication |
+| Controller Identification Record | Controller accountability anchor, controller identification first | Party identification, controller role | Profiled subset of party fields plus required pointers for rights access, event log, and publication |
 | Notice Record, versioned | Machine readable notice content and version binding | Consent record context, notice or policy content reference | Adds an explicit immutable notice_version_reference |
 | Anchored Notice Receipt | Evidence of disclosure, anonymous by default | Consent receipt, record header and context | Removes the required principal identifier, see A.0; the receipt is version bound |
 | Notice Event Log | Lifecycle and material change events | Event and lifecycle elements | Adds minimum event type expectations and an assurance tiering note |
@@ -995,7 +995,7 @@ Any record created under an optional profile in this annex:
 
 - shall preserve the base identifiers and version binding, notice_id and notice_version_reference;
 - shall not redefine Anchored Notice Receipt semantics; and
-- shall reference the Controller Identity Record through controller_identity_record_id.
+- shall reference the Controller Identification Record through controller_identification_record_id.
 
 ### B.1 Profile B1, PII processing record structure
 
@@ -1006,7 +1006,7 @@ Purpose. Add a RoPA aligned processing record structure, on the controller and p
 A conforming B1 processing record:
 
 - shall include a unique processing_record_id;
-- shall include controller_identity_record_id;
+- shall include controller_identification_record_id;
 - shall include notice_id and notice_version_reference for every disclosed processing fact relied upon;
 - shall include lawful_basis using the Annex C vocabulary; and
 - should reference Notice Event Log entries where material change, withdrawal, objection, or scope escalation is relevant.
@@ -1025,7 +1025,7 @@ A conforming B2 personal record:
 
 - shall include a unique personal_record_id;
 - shall include notice_id and notice_version_reference as the evidence anchor;
-- shall include controller_identity_record_id;
+- shall include controller_identification_record_id;
 - shall include privacy_access_point, or a reference to it through the CIR, sufficient to exercise rights;
 - shall support anonymous or pseudonymous operation by default; and
 - may include receipt_id as a pointer to a specific receipt instance, accompanied by notice_version_reference.
@@ -1041,14 +1041,14 @@ Cross border security and AI lifecycle governance requirements should be specifi
 - Cross border transfer mechanisms: alignment tracked against ISO/IEC 27091 Annex B.4, operational transparency, and ISO/IEC WD 27566-2 Annex F practice statements.
 - AI lifecycle governance: alignment tracked against ISO/IEC FDIS 27091 and ISO/IEC 42001.
 - Notice and consent record extension work: alignment tracked against the preliminary work item registered by SC 27 Resolution 2026/32 and against ISO/IEC 27560. A clause level crosswalk to the registered scope of that work item is provided in Annex F.
-- Online transparency code of practice profiling: alignment tracked against the ISO/IEC preliminary work item *Internet Transparency Code of Practice Profile through privacy by design*, established for ISO/IEC JTC 1/SC 44/WG 1 by resolution of the fifth ISO/IEC JTC 1/SC 44 plenary, 3 September 2026, which aligns that work item to ISO/IEC 29100, ISO/IEC 29184 and ISO/IEC TS 27560:2023. That work item selects and constrains base standards to produce a code of practice; this document specifies the record structure through which a disclosure made under such a code is published, referenced by version, and evidenced. The two meet at conformance criterion C4 in 5.1, which requires the Notice Record to state the applicable public rule set by reference to the code of conduct, code of practice, or legal instrument relied upon, and at the code_of_conduct field specified in 7.1, which carries that reference on the Controller Identity Record. A code of practice produced under that work item is one such public rule set. The resolution states that the profile does not replace or duplicate the technical work of ISO/IEC JTC 1/SC 27/WG 5.
+- Online transparency code of practice profiling: alignment tracked against the ISO/IEC preliminary work item *Internet Transparency Code of Practice Profile through privacy by design*, established for ISO/IEC JTC 1/SC 44/WG 1 by resolution of the fifth ISO/IEC JTC 1/SC 44 plenary, 3 September 2026, which aligns that work item to ISO/IEC 29100, ISO/IEC 29184 and ISO/IEC TS 27560:2023. That work item selects and constrains base standards to produce a code of practice; this document specifies the record structure through which a disclosure made under such a code is published, referenced by version, and evidenced. The two meet at conformance criterion C4 in 5.1, which requires the Notice Record to state the applicable public rule set by reference to the code of conduct, code of practice, or legal instrument relied upon, and at the code_of_conduct field specified in 7.1, which carries that reference on the Controller Identification Record. A code of practice produced under that work item is one such public rule set. The resolution states that the profile does not replace or duplicate the technical work of ISO/IEC JTC 1/SC 27/WG 5.
 - Legal model and vocabulary alignment: expressed in the ANCR DPV Model Extension, which maps the fields specified in clause 7 into DPV terms and anchors them to Convention 108+ Articles 5, 8, 9, and 14. That companion reuses `notice_id`, `notice_version_reference`, `receipt_id`, and the Authorization State Object states specified in 7.2.5 as defined here, and treats this document as the source of the record structure. Where the two documents diverge, this document governs the record structure and the companion governs the vocabulary mapping.
 
 ### B.5 Profile B5, registry operator and online notice notary accountability
 
-Purpose. Make the resolution path of a Controller Identity Record, and the witnessing of a notice or receipt, inspectable on the same terms as the record they concern.
+Purpose. Make the resolution path of a Controller Identification Record, and the witnessing of a notice or receipt, inspectable on the same terms as the record they concern.
 
-A controller that serves its own Controller Identity Record is its own resolution path. B.5.1 and B.5.2 apply only where a CIR is resolved through a registry operator. B.5.3 applies only where a notary proof is issued.
+A controller that serves its own Controller Identification Record is its own resolution path. B.5.1 and B.5.2 apply only where a CIR is resolved through a registry operator. B.5.3 applies only where a notary proof is issued.
 
 #### B.5.1 Fields (normative)
 
@@ -1057,7 +1057,7 @@ Where a CIR is resolved through a registry operator, the CIR as served shall car
 | Field | Description | Required | Value type | Constraints | Exposure |
 | --- | --- | --- | --- | --- | --- |
 | resolution_path | Whether the record is served by the controller or by a registry operator | Yes | Controlled vocabulary: direct, operated | Shall be operated where this profile applies | Public |
-| operator_identity_record_id | Reference to the registry operator's own CIR | Yes, where operated | URI | Shall resolve by the same means as the record it accompanies, without authentication | Public |
+| operator_identification_record_id | Reference to the registry operator's own CIR | Yes, where operated | URI | Shall resolve by the same means as the record it accompanies, without authentication | Public |
 | assurance_level | Level at which the registry operator holds itself | Yes, where operated | String | Shall be stated by reference to assurance_model_reference | Public |
 | assurance_model_reference | Published assurance model against which assurance_level is stated | Yes, where operated | URI | Shall resolve to a published and versioned model | Public |
 | issuing_authority | Party under whose name the listing is issued | Yes, where distinct from the registry operator | URI | Shall resolve to that party's CIR | Public |
@@ -1085,7 +1085,7 @@ Where a notary proof is issued for a Notice Version Object, a Notice Receipt or 
 
 | Field | Description | Required | Value type | Constraints | Exposure |
 | --- | --- | --- | --- | --- | --- |
-| notary_identity_record_id | Reference to the online notice notary's own CIR | Yes | URI | Shall resolve without authentication | Public |
+| notary_identification_record_id | Reference to the online notice notary's own CIR | Yes | URI | Shall resolve without authentication | Public |
 | witnessed_hash | Hash witnessed | Yes | Hash string | Shall equal notice_hash for a Notice Version Object, or the hash of the receipt or entry witnessed | Public |
 | hash_algorithm | Algorithm of witnessed_hash | Yes | String | SHA-256 or an equivalent or stronger algorithm, as in 7.2.4 | Public |
 | witnessed_at | Time of witnessing | Yes | Date and time | ISO 8601, in the UTC time zone | Public |
@@ -1115,7 +1115,7 @@ This annex defines the lawful basis vocabulary and the minimum rights and obliga
 | public_interest | Processing necessary for a task carried out in the public interest or under official authority | Access, explanation, objection and appeal routes as applicable | Identify the authority; define the task scope; apply proportionality; enable oversight mechanisms | Header shall assert public interest and provide an authority or task reference, or a pointer to it |
 | unresolved | No lawful basis was established for the exchange at the time of recording | Access and explanation; objection; complaint routes as applicable | Resolve the basis, or cease the processing that depends on it; record the unresolved state against the notice version relied upon | Header shall record unresolved, and shall not default to consent, see 7.2.2 |
 
-The evidence obligation is constant across every row. The lawful basis determines which rights and objection mechanisms apply, and what the controller discloses as authority or justification. It does not determine whether the co-regulation artefacts are required. For every row, a resolvable Controller Identity Record, a versioned Notice Record, an Anchored Notice Receipt, and a Notice Event Log entry shall be available, and the criteria in 5.1 apply unchanged.
+The evidence obligation is constant across every row. The lawful basis determines which rights and objection mechanisms apply, and what the controller discloses as authority or justification. It does not determine whether the co-regulation artefacts are required. For every row, a resolvable Controller Identification Record, a versioned Notice Record, an Anchored Notice Receipt, and a Notice Event Log entry shall be available, and the criteria in 5.1 apply unchanged.
 
 Profiling rule (normative). A jurisdiction whose lawful basis enumeration differs from this table shall publish a profiling rule that maps each jurisdictional basis to exactly one row of this table, using unresolved where no row corresponds. The profiling rule shall be referenced from each notice version to which it applies, in the same manner as the profiling of 7.2.2, so that a receipt generated under the jurisdictional enumeration remains interpretable against this annex.
 
@@ -1131,7 +1131,7 @@ This annex describes a staged exchange pattern in which a Notice Receipt is used
 
 Purpose: establish bilateral evidence that a specific notice version was disclosed or presented, suitable for dispute resolution and, where the lawful basis is consent, for proof of notice supporting valid consent.
 
-Minimum binding identifiers: receipt_id, notice_id, notice_version_reference, controller_identity_record_id, presented_at.
+Minimum binding identifiers: receipt_id, notice_id, notice_version_reference, controller_identification_record_id, presented_at.
 
 Optional linkage: anchored_notice_receipt set to true.
 
@@ -1145,7 +1145,7 @@ Interoperability rule: a Stage 2 receipt can reference the Stage 1 receipt using
 
 Purpose: represent the Stage 2 authorization as a credential or signed assertion suitable for protocol enforcement, for example API or device authorization, without resharing the full receipt content.
 
-Interoperability rule: a Stage 3 credential carries, or is derivable from, the Stage 1 binding identifiers, controller_identity_record_id with notice_version_reference and receipt_id, which prevents ambiguity and replay across relying parties.
+Interoperability rule: a Stage 3 credential carries, or is derivable from, the Stage 1 binding identifiers, controller_identification_record_id with notice_version_reference and receipt_id, which prevents ambiguity and replay across relying parties.
 
 ### D.4 Stage 4, portable token, portability
 
@@ -1182,7 +1182,7 @@ Each indicator is rated on the scale defined in the ANCR TPI Conformity Specific
 
 The four ratings are reported together as a profile. This document does not define a composite score. The ratings are ordinal categories, so arithmetic across them, including any weighted sum, does not produce a comparable figure. Any composite score is defined in the ANCR TPI Conformity Specification.
 
-A second variant, ANCR TPI-R, extends the four indicators with conformance indicators that test the presence and the integrity of the artefacts this document specifies: the Controller Identity Record, the Notice Receipt, the Anchored Notice Receipt, and the Notice Event Log.
+A second variant, ANCR TPI-R, extends the four indicators with conformance indicators that test the presence and the integrity of the artefacts this document specifies: the Controller Identification Record, the Notice Receipt, the Anchored Notice Receipt, and the Notice Event Log.
 
 For this extension, the ANCR TPI-R variant is the applicable assessment profile. The base TPI-R indicators remain usable where an assessor evaluates transparency performance without artefact conformance. This annex does not settle TPI-R methodology versions.
 
@@ -1216,7 +1216,7 @@ The preliminary work item *Gap analysis for standards on privacy notices and con
 | Registered scope element | Where addressed in this document |
 | --- | --- |
 | Clarify the relationship between ISO/IEC 29184 and ISO/IEC 27560, and potentially other relevant standards | Introduction, relationship of related instruments; 2.2 NOTE and Annex G, dependencies on ISO/IEC 29184:2020; 6.1, in which ISO/IEC 29184 aligned presentation controls are factor 1 of two factor online notice; 7.6, which locates consent, the consent statement, and the consent record in ISO/IEC TS 27560:2023 and ISO/IEC 29184 and specifies only the notice evidence reference between them; Annex A, field level mapping to ISO/IEC TS 27560:2023 |
-| Evaluate and express digital notice requirements against cross-border transparency requirements to avoid conflicting authority models that prevent interoperability at scale | 3.10 co-regulated identification, one public policy with two rule sets operating on the same identifier; 5.1 criteria C1 to C8, the testable authority model; 7.2.1 co-regulation test; 7.1.2 jurisdiction in the Controller Identity Record; 7.3.2 recipient_jurisdictions and transfer_mechanism; Annex C, lawful basis variants with a jurisdiction profiling rule |
+| Evaluate and express digital notice requirements against cross-border transparency requirements to avoid conflicting authority models that prevent interoperability at scale | 3.10 co-regulated identification, one public policy with two rule sets operating on the same identifier; 5.1 criteria C1 to C8, the testable authority model; 7.2.1 co-regulation test; 7.1.2 jurisdiction in the Controller Identification Record; 7.3.2 recipient_jurisdictions and transfer_mechanism; Annex C, lawful basis variants with a jurisdiction profiling rule |
 
 ### F.2 Justification gap mapping
 
@@ -1235,11 +1235,11 @@ This annex sets out the clauses of ISO/IEC 29184:2020 on which this document rel
 
 | ISO/IEC 29184:2020 | Title | Clause of this document | What this document adds |
 | --- | --- | --- | --- |
-| 5.2.2 | Providing notice obligation | 7.1 Controller Identity Record | Controller identification published and resolvable before any demand for personal identification, so that it reaches a party who is not yet a PII principal |
+| 5.2.2 | Providing notice obligation | 7.1 Controller Identification Record | Controller identification published and resolvable before any demand for personal identification, so that it reaches a party who is not yet a PII principal |
 | 5.2.7 | Appropriate form | 6.1, Factor 1; 7.2 Notice Record | A specified, machine readable structure for the notice as presented, held as evidence |
 | 5.2.8 | Ongoing reference | 6.3; 7.2.4 Notice Version Object | A notice identifier and a version reference bound to every receipt and record, under any lawful basis |
 | 5.3.2, 5.3.3 | Purpose description; Presentation of purpose description | 7.5; purpose in 7.3.2 | Purpose recorded as an artefact and bound to the notice version in effect |
-| 5.3.4 | Identification of the PII controller | 7.1 Controller Identity Record | The controller's identity as a resolvable record, available before the individual is identified |
+| 5.3.4 | Identification of the PII controller | 7.1 Controller Identification Record | The controller's identification as a resolvable record, available before the individual is identified |
 | 5.3.9, 5.3.10 | Geo-location of, and legal jurisdiction over, stored PII; Third-party transfer | recipient_jurisdictions and transfer_mechanism in 7.3.2 | Location, jurisdiction and transfer content in a machine processable record bound to the notice version |
 | 5.3.11 | Retention period | 6.3; retention_period in profile B1, Annex A | A change to retention is a material change creating a new notice version. Retention per purpose is not specified by this document |
 | 5.3.15 | Basis for processing | lawful_basis in 7.3.2; Annex C | The lawful basis carried in the receipt header, using a controlled vocabulary |
@@ -1251,7 +1251,7 @@ This annex sets out the clauses of ISO/IEC 29184:2020 on which this document rel
 
 This annex profiles the Blinding Identity Taxonomy 1.0 (BIT) for the evidence artefacts specified in this document, so that anonymity by default, 3.14 and 7.3.1, can be assessed by inspecting fields. The terms identifier, quasi-identifier and pseudonym are used as in ISO/IEC 20889:2018. The field category numbers are those of BIT, 6.4.
 
-The profile applies to data about the individual. It does not apply to the Controller Identity Record, which identifies the controller by design.
+The profile applies to data about the individual. It does not apply to the Controller Identification Record, which identifies the controller by design.
 
 ### H.1 Artefacts in scope
 

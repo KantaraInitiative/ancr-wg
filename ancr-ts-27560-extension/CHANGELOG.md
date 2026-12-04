@@ -23,6 +23,7 @@ Version identifiers are document revisions. The receipt schema identifier is ver
 - Clause 5 lists profile B5 among the optional profiles. The profile is numbered B5; B.4 is reserved for the collective authority profile. Annex B introduction reads three optional profile extensions. Base conformance under 5.1 is unchanged.
 - DPV companion clause 5: issuing authority, registry identifier and assurance status are expressions of the B.5.1 fields; the transborder safeguard remains a proposal.
 - Open item 15: the witnessing part is addressed by B.5.3. Open item 19: operator accountability and assurance status are addressed by B.5.
+- Controller Identity Record renamed Controller Identification Record, abbreviation CIR unchanged, throughout the extension, the DPV companion and the IETF well-known location draft v1. Field controller_identification_record_id; controller_identity_record_id is deprecated and accepted on input for one revision cycle. Also operator_identification_record_id and notary_identification_record_id. 3.1 notes and 7.1.1 NOTE reworded: the record is the controller's identification of itself. This reverses the earlier rename to Controller Identity Record recorded under the v1.0 review amendments, and matches ISO/IEC 29184:2020, 5.3.4, identification of the PII controller.
 
 ## [Unreleased] - DPV companion v0.4 draft
 

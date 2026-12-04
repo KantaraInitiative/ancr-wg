@@ -164,7 +164,7 @@ CIR documents MUST be served with Content-Type `application/json` or `applicatio
 
 A conformant CIR MUST include:
 
-**controller_identity_record_id** (string): Unique identifier (URI, DID, or legal entity identifier) enabling registry verification.
+**controller_identification_record_id** (string): Unique identifier (URI, DID, or legal entity identifier) enabling registry verification.
 
 **controller_name** (string): Legal name of the controller entity.
 
@@ -429,7 +429,7 @@ GPRC enables proportionate rights exercise: different legal bases and assurance 
 
 ```json
 {
-  "controller_identity_record_id": "CIR-CA-12345",
+  "controller_identification_record_id": "CIR-CA-12345",
   "controller_name": "Example Service Ltd.",
   "jurisdiction": "CA",
   "rights_access_point": "https://example.com/privacy/rights",
@@ -443,7 +443,7 @@ GPRC enables proportionate rights exercise: different legal bases and assurance 
 
 ```json
 {
-  "controller_identity_record_id": "CIR-CA-67890",
+  "controller_identification_record_id": "CIR-CA-67890",
   "controller_name": "Global Cloud Services Inc.",
   "jurisdiction": "CA",
   "rights_access_point": "https://globalcloud.example/privacy",
@@ -698,7 +698,7 @@ GET https://example.com/.well-known/transparency
 
 **Step 2: Verify Controller Identification**
 
-Cross-reference `controller_identity_record_id` with public registries.
+Cross-reference `controller_identification_record_id` with public registries.
 
 **Step 3: Generate Notice Receipt (Optional)**
 
