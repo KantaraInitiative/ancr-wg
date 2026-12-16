@@ -1,0 +1,78 @@
+---
+config:
+  theme: base
+  fontFamily: "Helvetica, Arial, sans-serif"
+  themeVariables:
+    fontFamily: "Helvetica, Arial, sans-serif"
+    fontSize: "15px"
+    actorBkg: "#eff6ff"
+    actorBorder: "#2563EB"
+    actorTextColor: "#0f172a"
+    actorLineColor: "#64748b"
+    signalColor: "#334155"
+    signalTextColor: "#0f172a"
+    noteBkgColor: "#fffbeb"
+    noteBorderColor: "#D97706"
+    noteTextColor: "#0f172a"
+    labelBoxBkgColor: "#f8fafc"
+    labelBoxBorderColor: "#334155"
+    labelTextColor: "#0f172a"
+    loopTextColor: "#0f172a"
+    sequenceNumberColor: "#ffffff"
+  sequence:
+    mirrorActors: false
+    showSequenceNumbers: false
+    noteMargin: 12
+    messageMargin: 40
+    boxMargin: 12
+    wrap: true
+    actorFontFamily: "Helvetica, Arial, sans-serif"
+    noteFontFamily: "Helvetica, Arial, sans-serif"
+    messageFontFamily: "Helvetica, Arial, sans-serif"
+    width: 210
+---
+sequenceDiagram
+    accTitle: ANCR Transparency Gateway, the sequence at the point of notice
+    accDescr: A person or guardian arrives. The gateway resolves the Controller Identification Record at the well-known location and shows the current notice version, naming every party. The person proceeds or declines. Only on proceed is a request sent to the age assurance provider. Either way a notice receipt is issued to the person and the event is logged. Later the receipt alone is enough to complain or withdraw.
+
+    participant P as Person or guardian
+    participant G as ANCR Transparency Gateway
+    participant W as Controller Identification Record<br/>/.well-known/transparency<br/>Extension 7.1
+    participant N as Notice record and<br/>notice event log<br/>Extension 7.2 and 7.4
+    participant A as Age assurance provider<br/>named in the notice
+
+    rect rgb(248, 250, 252)
+    Note over P,G: 1. ARRIVE. Nothing is learned about the person yet
+    P->>G: Arrives at the point of notice
+    G->>W: Resolve who is asking
+    W-->>G: Controller Identification Record (public, no sign-in)
+    Note over W: Well-known location<br/>draft v1.1, not submitted.<br/>Built on RFC 8615,<br/>which is published.
+    G->>N: Fetch the notice version that applies
+    N-->>G: Notice version (every version kept)
+    G-->>P: 2. NOTICE. Every party named, the rule that applies,<br/>data processed, how to decline, how to complain
+    end
+
+    alt 3a. PROCEEDS
+        P->>G: Proceeds
+        G->>A: Age assurance request, by the provider named in the notice
+        A-->>G: Result to the service, never written into the receipt
+    else 3b. DECLINES
+        P->>G: Declines
+        Note over A: DECLINE:<br/>no request is sent<br/>to any age assurance<br/>provider. Declining<br/>costs nothing.
+    end
+
+    rect rgb(236, 253, 245)
+    G-->>P: 4. RECEIPT, EITHER WAY. Notice receipt, Extension 7.3<br/>ancr:receipt_id, ancr:notice_id, ancr:notice_version_id,<br/>ancr:controller_identification_record_id,<br/>ancr:anchored_notice_receipt_id
+    Note over P: The receipt stays<br/>with the person. It<br/>holds no age, outcome<br/>or linking identifier.
+    G->>N: 5. LOG. notice_issued event (event_id, time, notice version, receipt_id)
+    end
+
+    rect rgb(248, 250, 252)
+    Note over P,N: LATER. The receipt alone is enough
+    P->>G: Presents the receipt to complain or to withdraw, without further identification
+    G->>N: Look up the notice version and its event log
+    N-->>G: What the person was shown, and every change since
+    G-->>P: What the service does can be checked against what the person saw and decided
+    end
+
+    Note over P,A: Kantara Initiative ANCR Work Group#59; Mark Lizar, editor.<br/>Work group drafts, in public comment#59; contributed by Mark Lizar, stewarded by Global Privacy Rights.

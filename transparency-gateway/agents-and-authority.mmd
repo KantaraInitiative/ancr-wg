@@ -1,0 +1,72 @@
+---
+config:
+  theme: base
+  fontFamily: "Helvetica, Arial, sans-serif"
+  themeVariables:
+    fontFamily: "Helvetica, Arial, sans-serif"
+    fontSize: "15px"
+    primaryColor: "#eff6ff"
+    primaryBorderColor: "#2563EB"
+    primaryTextColor: "#0f172a"
+    lineColor: "#334155"
+    edgeLabelBackground: "#ffffff"
+    clusterBkg: "#f8fafc"
+    clusterBorder: "#64748b"
+    titleColor: "#0f172a"
+  flowchart:
+    htmlLabels: false
+    curve: basis
+    nodeSpacing: 40
+    rankSpacing: 55
+    wrappingWidth: 420
+---
+flowchart TB
+    accTitle: ANCR Transparency Gateway, agents and authority
+    accDescr: Two cases. When an AI agent acts for the person, it receives the notice and holds the receipt, and it is never named as a party. When an AI agent acts for the provider, it is a processor and is named in the notice. A call to action below asks for comment on how the agent's authority is recorded, kept apart from the evidence of its action.
+
+    subgraph CASE2["CASE 2. An AI agent acting for the provider"]
+        direction TB
+        C2["Controller<br/>identified by its Controller Identification Record<br/>Extension 7.1"]
+        AG2["AI agent acting for the provider"]
+        N2["Notice record, Extension 7.2<br/>names the agent as a processor"]
+        X2["NAMED AS PROCESSOR<br/>A party in the notice the person sees"]
+        C2 -- "engages, as processor" --> AG2
+        N2 -- "names" --> AG2
+        AG2 -.- X2
+    end
+
+    subgraph CASE1["CASE 1. An AI agent acting for the person"]
+        direction TB
+        P1["Person or guardian"]
+        AG1["AI agent acting for the person"]
+        G1["ANCR Transparency Gateway"]
+        R1["Notice receipt, Extension 7.3<br/>held by the agent for the person"]
+        X1["NOT A PARTY<br/>The agent is never named in the notice"]
+        P1 -- "acts for" --> AG1
+        G1 -- "notice, every party named" --> AG1
+        G1 -- "receipt issued" --> R1
+        AG1 -- "holds" --> R1
+        AG1 -.- X1
+    end
+
+
+    CREDIT["Kantara Initiative ANCR Work Group; Mark Lizar, editor.<br/>Work group drafts, in public comment; contributed by Mark Lizar, stewarded by Global Privacy Rights."]
+    Q["CALL TO ACTION: AGENT AUTHORITY<br/>Keep the evidence of what an agent did apart from<br/>the evidence of its authority to do it.<br/>Comment on how the receipt references that authority,<br/>on the ANCR wiki, and join ANCR AI on 13 January."]
+
+    CASE1 ~~~ Q
+    CASE2 ~~~ Q
+    Q ~~~ CREDIT
+
+    classDef person fill:#eff6ff,stroke:#2563EB,stroke-width:2px,color:#0f172a
+    classDef agent fill:#ffffff,stroke:#334155,stroke-width:2px,color:#0f172a
+    classDef record fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46
+    classDef status fill:#f8fafc,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3,color:#0f172a
+    classDef open fill:#fffbeb,stroke:#D97706,stroke-width:2px,color:#92400e
+    classDef credit fill:#ffffff,stroke:#ffffff,stroke-width:0px,color:#334155
+
+    class P1,G1,C2 person
+    class AG1,AG2 agent
+    class R1,N2 record
+    class X1,X2 status
+    class CREDIT credit
+    class Q open
