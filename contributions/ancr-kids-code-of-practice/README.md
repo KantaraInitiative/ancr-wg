@@ -1,15 +1,16 @@
-# ANCR Kids Code of Practice
+# ANCR Kids Transparency Code of Practice: Age Assurance and AI
 
 In development for the EU KIDS Act and Council of Europe Convention 108+.
 
 Proposed topic for 2027: transparency by default for age assurance.
 
-Contributed by Global Privacy Rights to the Kantara ANCR Work Group, for discussion.
+Contributed by Mark Lizar to the Kantara ANCR Work Group, for discussion. Stewarded by Global Privacy Rights.
 
 | | |
 |:--|:--|
-| Status | Draft for discussion, version 0.6, 8 December 2026 |
-| Contributor | Global Privacy Rights |
+| Status | Draft for discussion, version 0.7, 16 December 2026 |
+| Contributor | Mark Lizar |
+| Steward | Global Privacy Rights |
 | Group position | None. The group has not reviewed or agreed this text |
 | Case study | Proposed EU KIDS Act, COM(2026) 681 |
 
@@ -28,8 +29,8 @@ The code uses the ANCR records: the controller identification record, the notice
 
 ## Files
 
-- [ANCR-Kids-Code-of-Practice-v0.6-2026-12-08.md](ANCR-Kids-Code-of-Practice-v0.6-2026-12-08.md): the code, in markdown
-- [ANCR-Kids-Code-of-Practice-v0.6-2026-12-08.docx](ANCR-Kids-Code-of-Practice-v0.6-2026-12-08.docx): the source document
+- [ANCR-Kids-Code-of-Practice-v0.7-2026-12-16.md](ANCR-Kids-Code-of-Practice-v0.7-2026-12-16.md): the code, in markdown
+- [ANCR-Kids-Code-of-Practice-v0.7-2026-12-16.docx](ANCR-Kids-Code-of-Practice-v0.7-2026-12-16.docx): the source document
 - [media/](media): Figures 1 and 2
 
 ## Comments
