@@ -1,6 +1,6 @@
-# ANCR Kids Code of Practice
+# ANCR Kids Transparency Code of Practice: Age Assurance and AI
 
-In development for the EU KIDS Act and Council of Europe Convention 108+. Draft for discussion, Global Privacy Rights
+In development for the EU KIDS Act and Council of Europe Convention 108+. Draft for discussion, contributed by Mark Lizar, stewarded by Global Privacy Rights
 
 December 2026
 
