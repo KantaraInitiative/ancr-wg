@@ -15,6 +15,7 @@ This folder contains ANCR Working Group materials related to IETF / IANA registr
 ## Drafts
 
 - Current: [Well-Known URI for Controller Transparency Records, v1.1, 25 November 2026](IETF%20Well%20Known%20Transparency%20Location%20v1.1.md). Not submitted to the IETF.
+- IANA: [Registration request, v0.2, 25 December 2026](IANA%20Registration%20Request%20v0.2.md). Draft for work group review. Not filed with IANA.
 - Earlier: [v1, December 2025](IETF%20Well%20Known%20Transparency%20Location%20v1)
 
 ## Key links
