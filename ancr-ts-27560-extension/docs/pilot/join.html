@@ -89,7 +89,8 @@ blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--ambl);bac
 
 <section class="band tint" id="try"><div class="in">
 <h2>Join or renew with a receipt</h2>
-<p>This page asks for no personal details. It sends nothing, sets no cookie, and forgets your choices when you close it.</p>
+<p>This page asks for no personal details. It sends nothing, sets no cookie, and forgets your choices when you close it. GitHub hosts this page and logs your IP address for security. The work group does not receive it.</p>
+<p><a href="https://kantara.atlassian.net/wiki/spaces/WA/pages/2452422680" target="_blank" rel="noreferrer noopener">Guide: how to use this page, and what happens to your data</a></p>
 <div class="card start" style="margin-bottom:16px"><h3>Already a member?</h3>
 <p>New here? Skip this and start at step 1. If you already take part, confirm it, then select Go to find what the group holds about you.</p>
 <label class="pur"><input type="checkbox" id="c-mem"><span><b>I already take part in the ANCR Work Group</b><small>Look up my roster entry, meetings and wiki contributions, for this renewal only.</small></span></label>
@@ -223,11 +224,11 @@ blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--ambl);bac
 <tr><th><a href="https://kantara.atlassian.net/wiki/spaces/WA/pages/2451996727" target="_blank" rel="noreferrer noopener">Group controller record</a></th><td>Who is accountable for the ANCR Work Group</td><td>Draft for work group review</td></tr>
 <tr><th><a href="https://github.com/KantaraInitiative/ancr-wg/tree/main/transparency-gateway" target="_blank" rel="noreferrer noopener">Transparency Gateway</a></th><td>Figures showing notice first, then a decision and a receipt</td><td>Published for discussion</td></tr>
 <tr><th><a href="https://github.com/KantaraInitiative/ancr-wg/tree/main/contributions/ancr-kids-code-of-practice" target="_blank" rel="noreferrer noopener">Kids Transparency Code of Practice</a></th><td>The same approach for age assurance and AI</td><td>Draft v0.7</td></tr>
-<tr><th>Join with a receipt</th><td>This page</td><td>Pilot draft</td></tr>
+<tr><th>Join with a receipt</th><td>This page, with a <a href="https://kantara.atlassian.net/wiki/spaces/WA/pages/2452422680" target="_blank" rel="noreferrer noopener">guide</a> and a <a href="https://kantara.atlassian.net/wiki/spaces/WA/pages/2453143558" target="_blank" rel="noreferrer noopener">plan</a></td><td>Pilot draft</td></tr>
 </tbody></table></div>
 <h3 style="margin-top:22px">Try it, then tell the group</h3>
 <ul class="steps"><li>Was it clear who is asking, and why?</li><li>Do you know what you agreed to, and how to stop?</li><li>Would you renew this way each January?</li></ul>
-<p style="margin-top:16px">Upcoming sessions, including 13 January (ANCR AI) and 5 May (Demo Day), are on the <a href="https://kantara.atlassian.net/wiki/spaces/WA/pages/2433908753/ANCR+2027+Events" target="_blank" rel="noreferrer noopener">ANCR 2027 events page</a>. Comments and test results are welcome on the <a href="https://kantara.atlassian.net/wiki/spaces/WA/overview" target="_blank" rel="noreferrer noopener">group wiki</a>.</p>
+<p style="margin-top:16px">Upcoming sessions, including 13 January (ANCR AI) and 5 May (Demo Day), are on the <a href="https://kantara.atlassian.net/wiki/spaces/WA/pages/2433908753/ANCR+2027+Events" target="_blank" rel="noreferrer noopener">ANCR 2027 events page</a>. Comments and test results are welcome on the <a href="https://kantara.atlassian.net/wiki/spaces/WA/pages/2452422680" target="_blank" rel="noreferrer noopener">guide page</a> of the group wiki.</p>
 </div></section>
 
 <section class="band tint" id="limits"><div class="in">
@@ -251,7 +252,7 @@ blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--ambl);bac
 {
 const $=i=>document.getElementById(i),j=o=>JSON.stringify(o,null,2),now=()=>new Date().toISOString().replace(/\.\d+Z/,'Z');
 const uid=()=>'urn:uuid:'+(crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map((b,i)=>b.toString(16).padStart(2,'0')+([3,5,7,9].includes(i)?'-':'')).join(''));
-const NID='urn:example:ancr-pilot:notice:join-ancr-wg',VER=NID+':v0.11';
+const NID='urn:example:ancr-pilot:notice:join-ancr-wg',VER=NID+':v0.12';
 const P=[['join','Take part in the ANCR Work Group, including its mailing list','legitimate_interest'],['news','Kantara news and updates','legitimate_interest'],['counts','Show meeting and contribution counts on the members list','consent']];
 const cir={"controller_identification_record_id":"https://kantara.atlassian.net/wiki/spaces/WA/pages/2451996727","controller_public_id_uri":"https://kantarainitiative.org","controller_name":"Kantara Initiative Inc","jurisdiction":"US","privacy_access_point":[{"type":"web","value":"https://kantarainitiative.org/contact-us/","label":"ANCR Work Group privacy questions, to the Kantara Chief Privacy Officer"}]},CIR=cir.controller_identification_record_id;
 $('jc').textContent=j(cir);
@@ -310,7 +311,7 @@ $('b-cast').onclick=()=>{if(!canVote()||ballot)return;ballot={practice:true,vote
 $('b-save').onclick=()=>$('save').click();
 function draw(){
  $('slip').hidden=$('after').hidden=!rec;
- if(rec){const rows=[['Organization',cir.controller_name],['Notice shown','Joining the ANCR Work Group, version 0.11'],['Time (UTC)',rec.presented_at.replace('T',' ').replace('Z','')],...P.map((p,i)=>[p[1],words[aso.purpose_state[i].state]]),...(aso.pilot_fields.agreement_confirmed?[['Agreement and Code of Conduct','Confirmed']]:[]),...(aso.pilot_fields.ipr_policy_understood?[['IP policy','Understood']]:[]),...(vote?[['Year',String(year-(ended?1:0))],['Voting status',VW[vote]]]:[]),...(aso.expires_at?[['Renew by','31 January '+aso.expires_at.slice(0,4)+' (proposed)']]:[]),...(past.length?[['Renews receipt',past[0].receipt_id.replace('urn:uuid:','')]]:[]),['Receipt number',rec.receipt_id.replace('urn:uuid:','')],['Made by','You, on this device. Not issued by Kantara']];
+ if(rec){const rows=[['Organization',cir.controller_name],['Notice shown','Joining the ANCR Work Group, version 0.12'],['Time (UTC)',rec.presented_at.replace('T',' ').replace('Z','')],...P.map((p,i)=>[p[1],words[aso.purpose_state[i].state]]),...(aso.pilot_fields.agreement_confirmed?[['Agreement and Code of Conduct','Confirmed']]:[]),...(aso.pilot_fields.ipr_policy_understood?[['IP policy','Understood']]:[]),...(vote?[['Year',String(year-(ended?1:0))],['Voting status',VW[vote]]]:[]),...(aso.expires_at?[['Renew by','31 January '+aso.expires_at.slice(0,4)+' (proposed)']]:[]),...(past.length?[['Renews receipt',past[0].receipt_id.replace('urn:uuid:','')]]:[]),['Receipt number',rec.receipt_id.replace('urn:uuid:','')],['Made by','You, on this device. Not issued by Kantara']];
   $('rd').replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}))}
  const inn=stateOf('join')=='given';$('next').hidden=!(inn&&aso.pilot_fields.request=='join');$('nextr').hidden=!(inn&&aso.pilot_fields.request=='renew');$('jan').hidden=!inn;$('tovote').hidden=!canVote();ballotDraw();$('yr').textContent=year;show();stack();
  $('wd').disabled=!(aso&&aso.purpose_state.some(p=>p.state=='given'));
