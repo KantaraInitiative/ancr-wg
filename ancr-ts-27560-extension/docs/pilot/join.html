@@ -163,7 +163,7 @@ blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--ambl);bac
 <fieldset class="pick"><legend id="ch-join" tabindex="-1">Take part in the ANCR Work Group in <span id="yr">2027</span></legend>
 <label class="pur" id="l-yes"><input type="radio" name="join" id="j-yes" value="yes"><span>Yes, I want to join<small>Participants use the group's mailing list. You subscribe to it separately.</small></span></label>
 <label class="pur"><input type="radio" name="join" id="j-re" value="renew"><span>I already take part, and want to renew<small id="re-h">Tick "I already take part" at the top of this section first.</small></span></label>
-<label class="pur"><input type="radio" name="join" id="j-no" value="no"><span>Not now<small>You can still read the group's public work, and you still get a receipt.</small></span></label></fieldset>
+<label class="pur"><input type="radio" name="join" id="j-no" value="no"><span>Not now<small id="no-h">You can still read the group's public work, you still get a receipt, and you can still come to calls. You are just asked not to vote or contribute IP.</small></span></label></fieldset>
 <fieldset class="pick" style="margin-top:14px" id="agree" hidden><legend>Your agreement</legend>
 <label class="pur"><input type="checkbox" id="c-agr"><span>I still agree to the Group Participation Agreement and the Code of Conduct<small>Voluntary. You can leave the group instead.</small></span></label></fieldset>
 <fieldset class="pick" style="margin-top:14px" id="vote" hidden><legend>Your voting status</legend>
@@ -251,7 +251,7 @@ blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--ambl);bac
 {
 const $=i=>document.getElementById(i),j=o=>JSON.stringify(o,null,2),now=()=>new Date().toISOString().replace(/\.\d+Z/,'Z');
 const uid=()=>'urn:uuid:'+(crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map((b,i)=>b.toString(16).padStart(2,'0')+([3,5,7,9].includes(i)?'-':'')).join(''));
-const NID='urn:example:ancr-pilot:notice:join-ancr-wg',VER=NID+':v0.10';
+const NID='urn:example:ancr-pilot:notice:join-ancr-wg',VER=NID+':v0.11';
 const P=[['join','Take part in the ANCR Work Group, including its mailing list','legitimate_interest'],['news','Kantara news and updates','legitimate_interest'],['counts','Show meeting and contribution counts on the members list','consent']];
 const cir={"controller_identification_record_id":"https://kantara.atlassian.net/wiki/spaces/WA/pages/2451996727","controller_public_id_uri":"https://kantarainitiative.org","controller_name":"Kantara Initiative Inc","jurisdiction":"US","privacy_access_point":[{"type":"web","value":"https://kantarainitiative.org/contact-us/","label":"ANCR Work Group privacy questions, to the Kantara Chief Privacy Officer"}]},CIR=cir.controller_identification_record_id;
 $('jc').textContent=j(cir);
@@ -274,7 +274,7 @@ $('c-ip').onchange=()=>stack();
 const EX={a:{status:'Kantara member',vote:'voting',since:'2023',met:5,con:14},b:{status:'Participant',vote:'non_voting',since:'2025',met:2,con:3}},CALLS=6;
 const show=()=>{stack();const v=val('join'),m=$('c-mem').checked,wait=m&&!who&&!rec;$('vote').hidden=!['yes','renew'].includes(v);$('agree').hidden=v!='renew';
  $('opts').disabled=wait;$('lock').textContent=wait?'Select Go at the top of this section to open your choices.':'';$('l-yes').hidden=!!who||ended||!!(aso&&aso.pilot_fields.request=='renew');$('j-re').disabled=!(who||ended||past.length);
- $('re-h').textContent=$('j-re').disabled?'Tick "I already take part" at the top of this section first.':'Confirm your place, your agreement and your voting status for the year.';
+ $('re-h').textContent=$('j-re').disabled?'Tick "I already take part" at the top of this section first.':'Confirm your place, your agreement and your voting status for the year.';$('no-h').textContent=$('j-re').disabled?"You can still read the group's public work, you still get a receipt, and you can still come to calls. You are just asked not to vote or contribute IP.":"You can still read the group's public work, and you still get a receipt.";
  $('vh').textContent=roster?'The roster says: '+(roster=='voting'?'voting.':'non-voting. If you choose voting, you can vote once the roster is changed.'):'';$('mrow').hidden=!m||!!who;$('c-mem').disabled=!!rec||!!who};
 $('c-mem').onchange=()=>{for(const i of['j-yes','j-re','j-no','v-non','v-yes'])$(i).checked=false;show();if($('c-mem').checked)$('who').focus()};
 $('scan').onclick=async()=>{const e=EX[$('who').value];$('scan').disabled=true;$('scanbox').hidden=false;$('scs').textContent='Looking in the ANCR space...';
@@ -310,7 +310,7 @@ $('b-cast').onclick=()=>{if(!canVote()||ballot)return;ballot={practice:true,vote
 $('b-save').onclick=()=>$('save').click();
 function draw(){
  $('slip').hidden=$('after').hidden=!rec;
- if(rec){const rows=[['Organization',cir.controller_name],['Notice shown','Joining the ANCR Work Group, version 0.10'],['Time (UTC)',rec.presented_at.replace('T',' ').replace('Z','')],...P.map((p,i)=>[p[1],words[aso.purpose_state[i].state]]),...(aso.pilot_fields.agreement_confirmed?[['Agreement and Code of Conduct','Confirmed']]:[]),...(aso.pilot_fields.ipr_policy_understood?[['IP policy','Understood']]:[]),...(vote?[['Year',String(year-(ended?1:0))],['Voting status',VW[vote]]]:[]),...(aso.expires_at?[['Renew by','31 January '+aso.expires_at.slice(0,4)+' (proposed)']]:[]),...(past.length?[['Renews receipt',past[0].receipt_id.replace('urn:uuid:','')]]:[]),['Receipt number',rec.receipt_id.replace('urn:uuid:','')],['Made by','You, on this device. Not issued by Kantara']];
+ if(rec){const rows=[['Organization',cir.controller_name],['Notice shown','Joining the ANCR Work Group, version 0.11'],['Time (UTC)',rec.presented_at.replace('T',' ').replace('Z','')],...P.map((p,i)=>[p[1],words[aso.purpose_state[i].state]]),...(aso.pilot_fields.agreement_confirmed?[['Agreement and Code of Conduct','Confirmed']]:[]),...(aso.pilot_fields.ipr_policy_understood?[['IP policy','Understood']]:[]),...(vote?[['Year',String(year-(ended?1:0))],['Voting status',VW[vote]]]:[]),...(aso.expires_at?[['Renew by','31 January '+aso.expires_at.slice(0,4)+' (proposed)']]:[]),...(past.length?[['Renews receipt',past[0].receipt_id.replace('urn:uuid:','')]]:[]),['Receipt number',rec.receipt_id.replace('urn:uuid:','')],['Made by','You, on this device. Not issued by Kantara']];
   $('rd').replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}))}
  const inn=stateOf('join')=='given';$('next').hidden=!(inn&&aso.pilot_fields.request=='join');$('nextr').hidden=!(inn&&aso.pilot_fields.request=='renew');$('jan').hidden=!inn;$('tovote').hidden=!canVote();ballotDraw();$('yr').textContent=year;show();stack();
  $('wd').disabled=!(aso&&aso.purpose_state.some(p=>p.state=='given'));
