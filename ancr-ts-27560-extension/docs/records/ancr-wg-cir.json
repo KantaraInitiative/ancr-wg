@@ -1,0 +1,13 @@
+{
+  "controller_identification_record_id": "https://kantara.atlassian.net/wiki/spaces/WA/pages/2451996727",
+  "controller_public_id_uri": "https://kantarainitiative.org",
+  "controller_name": "Kantara Initiative Inc",
+  "jurisdiction": "US",
+  "privacy_access_point": [
+    {
+      "type": "web",
+      "value": "https://kantarainitiative.org/contact-us/",
+      "label": "ANCR Work Group privacy questions, to the Kantara Chief Privacy Officer"
+    }
+  ]
+}
