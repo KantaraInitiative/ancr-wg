@@ -92,11 +92,11 @@ blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--ambl);bac
 </div><div>
 <div class="card"><h3>3. What you are agreeing to</h3>
 <ol class="stack">
-<li class="s1"><b>Consent</b><small>About your data. You see the notice first. Optional uses need your yes, and you can withdraw it at any time.</small><span class="st" id="s-c">To do</span></li>
-<li class="s2"><b>Voluntary agreement</b><small>About working together: Kantara's Group Participation Agreement and its <a href="https://kantara.atlassian.net/wiki/spaces/LC/pages/1055227915" target="_blank" rel="noreferrer noopener">Code of Conduct</a>. No one has to join. Anyone can read and comment on the group's work without joining.</small><span class="st" id="s-a">To do</span></li>
-<li class="s3"><b>Community IPR</b><small>Part of the agreement: what happens to the ideas and text you contribute, and to any patents you hold.</small><span class="st" id="s-i">To do</span></li>
-<li class="s4"><b>Membership</b><small>What builds up once you take part: your status, meetings and contributions.</small><span class="st" id="s-m">To do</span></li>
-<li class="s5"><b>Yearly renewal</b><small>Proposed. Each January you confirm all of this again, or stop.</small><span class="st" id="s-r">To do</span></li>
+<li class="s1"><b>Consent</b><small>About your data. You see the notice first. Optional uses need your yes, and you can withdraw it at any time.</small><span class="st" id="s-c">Your choice</span></li>
+<li class="s2"><b>Voluntary agreement</b><small>About working together: Kantara's Group Participation Agreement and its <a href="https://kantara.atlassian.net/wiki/spaces/LC/pages/1055227915" target="_blank" rel="noreferrer noopener">Code of Conduct</a>. No one has to join. Anyone can read and comment on the group's work without joining.</small><span class="st" id="s-a">Your choice</span></li>
+<li class="s3"><b>Community IPR</b><small>Part of the agreement: what happens to the ideas and text you contribute, and to any patents you hold.</small><span class="st" id="s-i">Please read</span></li>
+<li class="s4"><b>Membership</b><small>What builds up once you take part: your status, meetings and contributions.</small><span class="st" id="s-m">Not started</span></li>
+<li class="s5"><b>Yearly renewal</b><small>Proposed. Each January you confirm all of this again, or stop.</small><span class="st" id="s-r">Not started</span></li>
 </ol><p class="note" style="margin-top:14px">Consent and agreement are kept apart. Saying no to an optional use does not stop you joining. You can leave the group, but licenses you have already given for your contributions stay in place.</p></div>
 <div class="card" style="margin-top:16px" id="ip"><h3>4. How IP works here</h3>
 <ul class="steps"><li>You keep what you own. Kantara owns the copyright in the group's finished documents.</li>
@@ -187,7 +187,7 @@ blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--ambl);bac
 {
 const $=i=>document.getElementById(i),j=o=>JSON.stringify(o,null,2),now=()=>new Date().toISOString().replace(/\.\d+Z/,'Z');
 const uid=()=>'urn:uuid:'+(crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map((b,i)=>b.toString(16).padStart(2,'0')+([3,5,7,9].includes(i)?'-':'')).join(''));
-const NID='urn:example:ancr-pilot:notice:join-ancr-wg',VER=NID+':v0.6';
+const NID='urn:example:ancr-pilot:notice:join-ancr-wg',VER=NID+':v0.7';
 const P=[['join','Take part in the ANCR Work Group, including its mailing list','legitimate_interest'],['news','Kantara news and updates','legitimate_interest'],['counts','Show meeting and contribution counts on the members list','consent']];
 const cir={"controller_identification_record_id":"https://kantara.atlassian.net/wiki/spaces/WA/pages/2451996727","controller_public_id_uri":"https://kantarainitiative.org","controller_name":"Kantara Initiative Inc","jurisdiction":"US","privacy_access_point":[{"type":"web","value":"https://kantarainitiative.org/contact-us/","label":"ANCR Work Group privacy questions, to the Kantara Chief Privacy Officer"}]},CIR=cir.controller_identification_record_id;
 $('jc').textContent=j(cir);
@@ -196,11 +196,11 @@ const zero=()=>({attended:0,missed:0,row:0,contributions:0});let mem=zero(),sinc
 const val=n=>(document.querySelector('input[name='+n+']:checked')||{}).value||'',VW={voting:'Voting, as you asked',non_voting:'Non-voting'};
 const IPR={option:'Patent and Copyright: Reciprocal Royalty Free with Opt-Out to Reasonable And Non-discriminatory (RAND)',reference:'https://kantara.atlassian.net/wiki/spaces/WA/pages/215285761/WG+IP+License'};
 const stack=()=>{const f=aso&&aso.pilot_fields,q=f&&f.request,ex=aso&&aso.expires_at;
- $('s-c').textContent=ended?'Choose again':q=='withdraw'?'Withdrawn':rec?'Recorded':'To do';
- $('s-a').textContent=ended?'Confirm again':q=='join'?'Next: sign at Kantara':q=='renew'?'Confirmed':q=='withdraw'||q=='none'?'Not needed':'To do';
- $('s-i').textContent=$('c-ip').checked?'Understood':ended?'Confirm again':q=='withdraw'||q=='none'?'Not needed':'To do';
- $('s-m').textContent=ended?'Confirm again':['join','renew'].includes(q)?'Started':q=='withdraw'||q=='none'?'Not needed':'To do';
- $('s-r').textContent=ended?'Due now':ex&&['join','renew'].includes(q)?'By 31 January '+ex.slice(0,4):q=='withdraw'||q=='none'?'Not needed':'To do'};
+ $('s-c').textContent=ended?'Choose again':q=='withdraw'?'Withdrawn':rec?'Recorded':'Your choice';
+ $('s-a').textContent=ended?'Confirm again':q=='join'?'Next: sign at Kantara':q=='renew'?'Confirmed':q=='withdraw'||q=='none'?'Not needed':'Your choice';
+ $('s-i').textContent=$('c-ip').checked?'Understood':ended?'Confirm again':q=='withdraw'||q=='none'?'Not needed':'Please read';
+ $('s-m').textContent=ended?'Confirm again':['join','renew'].includes(q)?'Started':q=='withdraw'||q=='none'?'Not needed':'Not started';
+ $('s-r').textContent=ended?'Due now':ex&&['join','renew'].includes(q)?'By 31 January '+ex.slice(0,4):q=='withdraw'||q=='none'?'Not needed':'Not started'};
 $('c-ip').onchange=()=>stack();
 const show=()=>{$('vote').hidden=!['yes','renew'].includes(val('join'))};document.querySelectorAll('input[name=join]').forEach(x=>x.onchange=show);
 const ev=(t,x)=>log.push({event_id:uid(),event_time:now(),event_type:t,notice_id:NID,notice_version_reference:VER,...x});
@@ -218,7 +218,7 @@ function member(){const on=inGroup();for(const i of['m-att','m-miss','m-con'])$(
 $('m-att').onclick=()=>{mem.attended++;mem.row=0;member()};$('m-miss').onclick=()=>{mem.missed++;mem.row++;member()};$('m-con').onclick=()=>{mem.contributions++;member()};
 function draw(){
  $('slip').hidden=$('after').hidden=!rec;
- if(rec){const rows=[['Organization',cir.controller_name],['Notice shown','Joining the ANCR Work Group, version 0.6'],['Time (UTC)',rec.presented_at.replace('T',' ').replace('Z','')],...P.map((p,i)=>[p[1],words[aso.purpose_state[i].state]]),...(aso.pilot_fields.ipr_policy_understood?[['IP policy','Understood']]:[]),...(vote?[['Year',String(year-(ended?1:0))],['Voting status',VW[vote]]]:[]),...(aso.expires_at?[['Renew by','31 January '+aso.expires_at.slice(0,4)+' (proposed)']]:[]),...(past.length?[['Renews receipt',past[0].receipt_id.replace('urn:uuid:','')]]:[]),['Receipt number',rec.receipt_id.replace('urn:uuid:','')],['Made by','You, on this device. Not issued by Kantara']];
+ if(rec){const rows=[['Organization',cir.controller_name],['Notice shown','Joining the ANCR Work Group, version 0.7'],['Time (UTC)',rec.presented_at.replace('T',' ').replace('Z','')],...P.map((p,i)=>[p[1],words[aso.purpose_state[i].state]]),...(aso.pilot_fields.ipr_policy_understood?[['IP policy','Understood']]:[]),...(vote?[['Year',String(year-(ended?1:0))],['Voting status',VW[vote]]]:[]),...(aso.expires_at?[['Renew by','31 January '+aso.expires_at.slice(0,4)+' (proposed)']]:[]),...(past.length?[['Renews receipt',past[0].receipt_id.replace('urn:uuid:','')]]:[]),['Receipt number',rec.receipt_id.replace('urn:uuid:','')],['Made by','You, on this device. Not issued by Kantara']];
   $('rd').replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}))}
  const inn=stateOf('join')=='given';$('next').hidden=!(inn&&aso.pilot_fields.request=='join');$('nextr').hidden=!(inn&&aso.pilot_fields.request=='renew');$('jan').hidden=!inn;$('yr').textContent=year;show();stack();
  $('wd').disabled=!(aso&&aso.purpose_state.some(p=>p.state=='given'));
