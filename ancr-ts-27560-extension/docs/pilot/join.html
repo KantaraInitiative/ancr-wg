@@ -438,7 +438,7 @@ document.querySelectorAll("input[name=join]").forEach((x) => (x.onchange = form)
 addEventListener("beforeunload", (e) => { if (!saved) e.preventDefault(); });
 
 // Practice vote
-const M = [["m1", "Motion 1", "The ANCR Work Group asks its participants to confirm their participation and voting status each January."], ["m2", "Motion 2", 'The ANCR Work Group proposes the name "controller-transparency" for the well-known address.'], ["m3", "Election", "Elect the example candidate as Chair of the ANCR Work Group."]];
+const M = [["m1", "Motion 1", "The ANCR Work Group asks its participants to confirm their participation and voting status each January."], ["m2", "Motion 2", 'The ANCR Work Group proposes the name "controller-transparency" for the well-known address.'], ["m3", "Election for 2027", 'Elect the current leadership of the ANCR Work Group for 2027, as listed on the <a href="https://kantara.atlassian.net/wiki/spaces/WA/overview" target="_blank" rel="noreferrer noopener">group home page</a>.']];
 $("ms-list").innerHTML = M.map((m) => '<fieldset class="motion"><legend>' + m[1] + "</legend><p>" + m[2] + '</p><div class="yna">' + Object.keys(YN).map((k) => '<label><input type="radio" name="' + m[0] + '" id="' + m[0] + "-" + k + '" value="' + k + '">' + YN[k] + "</label>").join("") + "</div></fieldset>").join("");
 function drawBallot() {
   const on = canVote(); $("b-form").hidden = !on || !!ballot || stage !== "form"; $("b-review").hidden = !on || !!ballot || stage !== "review"; $("b-done").hidden = !ballot;
